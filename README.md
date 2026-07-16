@@ -20,12 +20,27 @@ A static HTML/CSS/JS prototype for Moses Huish / 909 Studios.
   - `out-of-house/` — 5 web-optimized mockups
   - `out-of-house-text/` — 7 text strips
 
-## Fonts required (not in repo)
+## Fonts required
 
-- `EKModena-Heavy.ttf`
-- `Dot.com.ttf`
+- `EKModena-Heavy.ttf` (177 KB)
+- `Dot.com.ttf` (17 KB)
 
-Place these in the repo root, or update the `@font-face` URLs in `index.html` and `pro-club.html`.
+Both fonts are now in the repo root and were copied from `~/Library/Fonts/`.
+
+## Assets
+
+All project videos and hero media are now in the repo root:
+
+| Project | Slot video | Hero |
+|---------|------------|------|
+| Nike ACG | `nike-acg.mp4` | `nike-acg-hero.mov` |
+| Crumbl | `crumbl.mp4` | `crumbl-hero.mp4` |
+| Get Buck | `get-buck.mp4` | `get-buck-hero.mov` |
+| Vitus | `vitus.mp4` | `VITUSREEL1-2.mp4` |
+| Altra | `altra.mp4` | `altra-hero.mp4` |
+| Pro Club | `pro-club.mp4` | `pro-club-hero.png` |
+
+Pro Club page media lives in `pro-club/` as before.
 
 ## Local preview
 
@@ -49,7 +64,7 @@ Pushed to `modaddyyy/909wheelsite` main branch as of 2026-07-16.
 
 ## Next session priorities
 
-1. Find and add `EKModena-Heavy.ttf` and `Dot.com.ttf` to the repo.
-2. Verify Pro Club click navigation works in the browser.
+1. Find and add `EKModena-Heavy.ttf` and `Dot.com.ttf` to the repo. ✅ Done
+2. Verify Pro Club click navigation works in the browser. (paused — Safari JS automation blocked)
 3. Choose Wix builder vs external host.
 4. If external host: add a deploy script (Cloudflare Pages or GitHub Pages).
