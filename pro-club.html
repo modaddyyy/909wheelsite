@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRO CLUB X GTA — 909 STUDIOS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @font-face {
+      font-family: 'EKModena';
+      src: url('EKModena-Heavy.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'DotCom';
+      src: url('Dot.com.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #000000;
+      color: #fff;
+      font-family: 'EKModena', "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      text-transform: uppercase;
+    }
+    a { color: inherit; text-decoration: none; }
+    .logo {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      z-index: 100;
+      pointer-events: none;
+      font-family: 'DotCom', 'EKModena', Helvetica, Arial, sans-serif;
+      font-size: 50px;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .logo .badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 12px;
+      border: 1px solid #fff;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.65);
+      box-shadow: 0 0 18px rgba(255,255,255,0.06);
+    }
+    .logo .letter {
+      font-size: 50px;
+      font-family: inherit;
+      color: #e9e1d2;
+      -webkit-text-stroke: 1px #e9e1d2;
+      text-stroke: 1px #e9e1d2;
+    }
+    .logo .letter.initial {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo .letter.initial.m,
+    .logo .letter.initial.h {
+      -webkit-text-stroke: 2px #1a3c8a;
+      text-stroke: 2px #1a3c8a;
+    }
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      padding: 140px 48px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 64px;
+    }
+    .back-link {
+      position: fixed;
+      top: 36px;
+      left: 36px;
+      z-index: 101;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: #888;
+      border: 1px solid #333;
+      border-radius: 999px;
+      padding: 8px 16px;
+      background: rgba(0,0,0,0.6);
+      transition: color 0.25s ease, border-color 0.25s ease;
+      pointer-events: auto;
+    }
+    .back-link:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+    .intro-title {
+      width: 100%;
+      text-align: center;
+      font-size: clamp(32px, 6.8vw, 108px);
+      letter-spacing: 0.01em;
+      line-height: 1;
+      color: #fff;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 0 clamp(16px, 4vw, 64px);
+    }
+    .intro-videos {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .intro-video {
+      flex: 1 1 0;
+      min-width: 300px;
+      max-width: 560px;
+      aspect-ratio: 16 / 9;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #090909;
+    }
+    .intro-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .marquee-section {
+      width: 100%;
+      max-width: 1400px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow: hidden;
+    }
+    .marquee-label {
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: #888;
+      text-align: center;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: marquee-slow 45s linear infinite;
+    }
+    .marquee-track.reverse {
+      animation-name: marquee-slow-reverse;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .marquee-track img {
+      height: 240px;
+      width: auto;
+      border: 1px solid #222;
+      border-radius: 6px;
+      background: #090909;
+      object-fit: contain;
+    }
+    .marquee-track img.text-strip {
+      height: 120px;
+    }
+    @keyframes marquee-slow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marquee-slow-reverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .footer {
+      width: 100%;
+      max-width: 900px;
+      padding-top: 40px;
+      border-top: 1px solid #222;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: #444;
+    }
+    @media (max-width: 700px) {
+      .page { padding: 120px 24px 60px; }
+      .logo { font-size: 32px; }
+      .logo .letter { font-size: 32px; }
+      .back-link { top: 24px; left: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="909wheelsite.html">← Back</a>
+
+  <div class="logo" aria-label="Moses Huish">
+    <div class="badge">
+      <span class="letter initial m">M</span>
+      <span class="letter">oses</span>
+    </div>
+    <div class="badge">
+      <span class="letter initial h">H</span>
+      <span class="letter">uish</span>
+    </div>
+  </div>
+
+  <main class="page">
+    <h1 class="intro-title">PRO CLUB X GTA</h1>
+
+    <section class="intro-videos">
+      <div class="intro-video">
+        <video src="pro-club/pro-club-gta-intro.mp4" autoplay muted playsinline loop></video>
+      </div>
+      <div class="intro-video">
+        <video src="pro-club/pro-club-gta-characters.mp4" autoplay muted playsinline loop></video>
+      </div>
+    </section>
+
+    <section class="marquee-section">
+      <p class="marquee-label">Out of House</p>
+      <div class="marquee-track" id="oohTrack">
+        <img src="pro-club/out-of-house/pcmockup1.png" alt="" />
+        <img src="pro-club/out-of-house/pcmockup2.jpg" alt="" />
+        <img src="pro-club/out-of-house/pcmockup3.png" alt="" />
+        <img src="pro-club/out-of-house/pcmockup4.png" alt="" />
+        <img src="pro-club/out-of-house/pcmockup5.png" alt="" />
+      </div>
+    </section>
+
+    <section class="marquee-section">
+      <div class="marquee-track reverse" id="oohTextTrack">
+        <img class="text-strip" src="pro-club/out-of-house-text/pc1.png" alt="" />
+        <img class="text-strip" src="pro-club/out-of-house-text/pc2.png" alt="" />
+        <img class="text-strip" src="pro-club/out-of-house-text/pc3.png" alt="" />
+        <img class="text-strip" src="pro-club/out-of-house-text/pc4.png" alt="" />
+        <img class="text-strip" src="pro-club/out-of-house-text/pc5.png" alt="" />
+        <img class="text-strip" src="pro-club/out-of-house-text/pc6.png" alt="" />
+        <img class="text-strip" src="pro-club/out-of-house-text/pc7.png" alt="" />
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>909 STUDIOS</span>
+      <span>MOSES HUISH</span>
+    </footer>
+  </main>
+
+  <script>
+    function cloneMarqueeTrack(id) {
+      const track = document.getElementById(id);
+      if (!track) return;
+      const items = Array.from(track.children);
+      items.forEach(item => {
+        const clone = item.cloneNode(true);
+        clone.classList.add('clone');
+        track.appendChild(clone);
+      });
+    }
+    cloneMarqueeTrack('oohTrack');
+    cloneMarqueeTrack('oohTextTrack');
+  </script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>909WHEELSITE</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @font-face {
+      font-family: 'EKModena';
+      src: url('EKModena-Heavy.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'DotCom';
+      src: url('Dot.com.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      color: #fff;
+      font-family: 'EKModena', "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      text-transform: uppercase;
+    }
+    .layout {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+    }
+    .wheel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .slot {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+      transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  filter 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform, filter, opacity;
+      z-index: 2;
+    }
+    .slot.video-slot {
+      width: 160px;
+      height: 160px;
+    }
+    .video-box {
+      width: 90px;
+      height: 90px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 2px solid #111;
+      background: #090909;
+      transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  box-shadow 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  border-color 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform, box-shadow, border-color;
+    }
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slot.active .video-box {
+      transform: scale(1.55);
+      border-color: #fff;
+      box-shadow:
+        0 0 30px rgba(255,255,255,0.45),
+        0 0 80px rgba(255,255,255,0.15),
+        0 25px 60px rgba(0,0,0,0.5);
+    }
+    .slot.inactive .video-box {
+      transform: scale(0.75);
+      opacity: 0.55;
+      filter: grayscale(0.35);
+    }
+    .slot.video-slot {
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .slot.video-slot > * {
+      pointer-events: none;
+    }
+    .center-info {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 24px;
+      z-index: 1;
+      width: 70%;
+      max-width: 900px;
+      align-items: center;
+    }
+    .info-box {
+      flex: 1 1 0;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      padding: 48px;
+      min-height: 320px;
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      background: rgba(0, 0, 0, 0.85);
+      transition: opacity 0.3s ease;
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+    }
+    .info-box.clickable {
+      cursor: pointer;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+    }
+    .info-box.clickable:hover {
+      border-color: #e9e1d2;
+      box-shadow: 0 0 30px rgba(233,225,210,0.15);
+    }
+    .info-box.vitus-hero {
+      flex: 1 1 0;
+      min-width: 0;
+      width: auto;
+      aspect-ratio: 16/9;
+      min-height: 320px;
+      height: 320px;
+      max-height: 320px;
+      padding: 28px;
+      transform: rotate(-90deg);
+    }
+    .info-box.vitus-hero .content {
+      width: 100%;
+      height: 100%;
+      transform: rotate(90deg);
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .info-box.vitus-hero .content video,
+    .info-box.vitus-hero .content img {
+      width: auto;
+      height: 140%;
+      max-width: 140%;
+      max-height: 140%;
+      object-fit: contain;
+    }
+    .info-box .content {
+      flex: 1 1 auto;
+      min-height: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-align: center;
+      line-height: 2.4;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 0;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      overflow: visible;
+    }
+    .info-box .content .title {
+      font-size: 21px;
+      letter-spacing: 0.1em;
+    }
+    .scroll-hint {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #444;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .logo {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      z-index: 100;
+      pointer-events: none;
+      font-family: 'DotCom', 'EKModena', Helvetica, Arial, sans-serif;
+      font-size: 50px;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .logo .badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 12px;
+      border: 1px solid #fff;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.65);
+      box-shadow: 0 0 18px rgba(255,255,255,0.06);
+    }
+    .logo .letter {
+      font-size: 50px;
+      font-family: inherit;
+      color: #e9e1d2;
+      -webkit-text-stroke: 1px #e9e1d2;
+      text-stroke: 1px #e9e1d2;
+    }
+    .logo .letter.initial {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo .letter.initial.m {
+      -webkit-text-stroke: 2px #1a3c8a;
+      text-stroke: 2px #1a3c8a;
+    }
+    .logo .letter.initial.h {
+      -webkit-text-stroke: 2px #1a3c8a;
+      text-stroke: 2px #1a3c8a;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo" aria-label="Moses Huish">
+    <div class="badge">
+      <span class="letter initial m">M</span>
+      <span class="letter">oses</span>
+    </div>
+    <div class="badge">
+      <span class="letter initial h">H</span>
+      <span class="letter">uish</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="wheel" id="wheel">
+      <div class="center-info" id="centerInfo">
+        <div class="info-box clickable" id="heroBox" data-pro-club-target="pro-club.html">
+          <div class="content" id="heroContent"></div>
+        </div>
+        <div class="info-box clickable" id="contextBox" data-pro-club-target="pro-club.html">
+          <div class="content" id="contextContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Scroll to focus</div>
+
+  <script>
+    const wheel = document.getElementById('wheel');
+    const heroContent = document.getElementById('heroContent');
+    const contextContent = document.getElementById('contextContent');
+
+    const projects = [
+      {
+        n: 1,
+        name: 'Nike ACG',
+        video: 'nike-acg.mp4',
+        x: 8,
+        y: 12,
+        hero: 'nike-acg-hero.mov',
+        title: 'SLIM THE RUNNER',
+        tagline: 'SEEK MOTHER NATURE, FIND FAMILY',
+        description: 'SOCIAL CONTENT',
+      },
+      {
+        n: 2,
+        name: 'Crumbl',
+        video: 'crumbl.mp4',
+        x: 92,
+        y: 12,
+        hero: 'crumbl-hero.jpg',
+        title: 'CRUMBL…DATES?',
+        tagline: 'HEART LOGO',
+        description: 'IN STORE ACTIVATION / SOCIAL CONTENT / OUT OF HOUSE ADVERTISEMENT',
+      },
+      {
+        n: 3,
+        name: 'Get Buck',
+        video: 'get-buck.mp4',
+        x: 94,
+        y: 50,
+        hero: 'get-buck-hero.png',
+        title: 'GET BUCK',
+        tagline: 'FREE YOUR MIND',
+        description: 'SOCIAL CONTENT / OUT OF HOUSE',
+      },
+      {
+        n: 4,
+        name: 'Vitus',
+        video: 'vitus.mp4',
+        x: 92,
+        y: 88,
+        hero: 'VITUSREEL1-2.mp4',
+        title: 'VITUS',
+        tagline: '" ÇA VAUT LE COUP "',
+        description: 'UNIVERSITY CLUB / OUT OF HOUSE / SOCIAL CONTENT',
+      },
+      {
+        n: 5,
+        name: 'Pro Club',
+        video: 'pro-club.mp4',
+        x: 8,
+        y: 88,
+        hero: 'pro-club-hero.png',
+        title: 'PRO CLUB',
+        tagline: '" BE THE DIFFERENCE "',
+        description: 'GTA COLLAB / OUT OF HOUSE / LIVE EVENT',
+      },
+      {
+        n: 6,
+        name: 'Altra',
+        video: 'altra.mp4',
+        x: 6,
+        y: 50,
+        hero: 'altra-hero.mp4',
+        title: 'ALTRA',
+        tagline: 'DO IT FOR YOU.',
+        description: 'COMMERCIAL AD / OUT OF HOUSE',
+      },
+    ];
+
+    const count = projects.length;
+    const slotElements = [];
+    let activeIndex = 0;
+    let scrollAccumulator = 0;
+    const scrollThreshold = 40;
+
+    function renderSlots() {
+      projects.forEach((p, i) => {
+        const slot = document.createElement('div');
+        slot.className = 'slot video-slot';
+
+        const box = document.createElement('div');
+        box.className = 'video-box';
+        const video = document.createElement('video');
+        video.src = p.video;
+        video.autoplay = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.loop = true;
+        box.appendChild(video);
+        slot.appendChild(box);
+
+        slot.dataset.index = i;
+        wheel.appendChild(slot);
+        slotElements.push(slot);
+
+        if (p.name === 'Pro Club') {
+          slot.addEventListener('click', () => {
+            window.location.href = 'pro-club.html';
+          });
+          heroBox.addEventListener('click', () => {
+            window.location.href = 'pro-club.html';
+          });
+          contextBox.addEventListener('click', () => {
+            window.location.href = 'pro-club.html';
+          });
+        }
+      });
+      positionSlots();
+      updateActive();
+    }
+
+    function positionSlots() {
+      slotElements.forEach((slot, i) => {
+        const p = projects[i];
+        slot.style.left = p.x + '%';
+        slot.style.top = p.y + '%';
+      });
+    }
+
+    function updateActive() {
+      slotElements.forEach((slot, i) => {
+        slot.classList.remove('active', 'inactive');
+        if (i === activeIndex) {
+          slot.classList.add('active');
+        } else {
+          slot.classList.add('inactive');
+        }
+      });
+      updateInfo();
+    }
+
+    function updateInfo() {
+      const p = projects[activeIndex];
+      const heroBox = document.getElementById('heroBox');
+      heroBox.classList.toggle('vitus-hero', p.name === 'Vitus');
+      heroContent.innerHTML = '';
+      if (/\.(mov|mp4|webm)$/i.test(p.hero)) {
+        heroContent.innerHTML = `\n          \u003cvideo src="${p.hero}" autoplay muted playsinline loop style="height:100%;width:auto;object-fit:contain;border-radius:4px;" /\u003e\n        `;
+      } else if (/\.(jpe?g|png|gif|webp)$/i.test(p.hero)) {
+        heroContent.innerHTML = `<img src="${p.hero}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;" />`;
+      } else {
+        heroContent.textContent = p.hero;
+      }
+      contextContent.innerHTML = `<span class="title">${p.title}</span><br/>${p.tagline}<br/>${p.description}`;
+    }
+
+    function move(dir) {
+      activeIndex = (activeIndex + dir + count) % count;
+      updateActive();
+    }
+
+    function isDescendantOfCenterInfo(el) {
+      return el === heroBox || el === contextBox || heroBox.contains(el) || contextBox.contains(el);
+    }
+
+    window.addEventListener('wheel', (e) => {
+      if (isDescendantOfCenterInfo(e.target)) return;
+      e.preventDefault();
+      scrollAccumulator += e.deltaY;
+      if (scrollAccumulator >= scrollThreshold) {
+        move(1);
+        scrollAccumulator = 0;
+      } else if (scrollAccumulator <= -scrollThreshold) {
+        move(-1);
+        scrollAccumulator = 0;
+      }
+    }, { passive: false });
+
+    window.addEventListener('click', (e) => {
+      console.log('CLICK', e.target, e.target.closest ? e.target.closest('.slot') : null);
+    });
+
+    function makeCenterInfoClickableForProClub() {
+      document.querySelectorAll('.info-box.clickable').forEach(box => {
+        box.addEventListener('click', () => {
+          const p = projects[activeIndex];
+          if (p && p.name === 'Pro Club') {
+            window.location.href = box.dataset.proClubTarget;
+          }
+        });
+      });
+    }
+
+    renderSlots();
+  </script>
+</body>
+</html>
