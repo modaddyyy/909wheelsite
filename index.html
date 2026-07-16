@@ -266,79 +266,13 @@
 
   <div class="scroll-hint">Scroll to focus</div>
 
+  <script src="projects.js"></script>
   <script>
     const wheel = document.getElementById('wheel');
+    const heroBox = document.getElementById('heroBox');
+    const contextBox = document.getElementById('contextBox');
     const heroContent = document.getElementById('heroContent');
     const contextContent = document.getElementById('contextContent');
-
-    const projects = [
-      {
-        n: 1,
-        name: 'Nike ACG',
-        video: 'nike-acg.mp4',
-        x: 8,
-        y: 12,
-        hero: 'nike-acg-hero.mov',
-        title: 'SLIM THE RUNNER',
-        tagline: 'SEEK MOTHER NATURE, FIND FAMILY',
-        description: 'SOCIAL CONTENT',
-      },
-      {
-        n: 2,
-        name: 'Crumbl',
-        video: 'crumbl.mp4',
-        x: 92,
-        y: 12,
-        hero: 'crumbl-hero.mp4',
-        title: 'CRUMBL…DATES?',
-        tagline: 'HEART LOGO',
-        description: 'IN STORE ACTIVATION / SOCIAL CONTENT / OUT OF HOUSE ADVERTISEMENT',
-      },
-      {
-        n: 3,
-        name: 'Get Buck',
-        video: 'get-buck.mp4',
-        x: 94,
-        y: 50,
-        hero: 'get-buck-hero.mov',
-        title: 'GET BUCK',
-        tagline: 'FREE YOUR MIND',
-        description: 'SOCIAL CONTENT / OUT OF HOUSE',
-      },
-      {
-        n: 4,
-        name: 'Vitus',
-        video: 'vitus.mp4',
-        x: 92,
-        y: 88,
-        hero: 'VITUSREEL1-2.mp4',
-        title: 'VITUS',
-        tagline: '" ÇA VAUT LE COUP "',
-        description: 'UNIVERSITY CLUB / OUT OF HOUSE / SOCIAL CONTENT',
-      },
-      {
-        n: 5,
-        name: 'Pro Club',
-        video: 'pro-club.mp4',
-        x: 8,
-        y: 88,
-        hero: 'pro-club-hero.png',
-        title: 'PRO CLUB',
-        tagline: '" BE THE DIFFERENCE "',
-        description: 'GTA COLLAB / OUT OF HOUSE / LIVE EVENT',
-      },
-      {
-        n: 6,
-        name: 'Altra',
-        video: 'altra.mp4',
-        x: 6,
-        y: 50,
-        hero: 'altra-hero.mp4',
-        title: 'ALTRA',
-        tagline: 'DO IT FOR YOU.',
-        description: 'COMMERCIAL AD / OUT OF HOUSE',
-      },
-    ];
 
     const count = projects.length;
     const slotElements = [];
@@ -350,6 +284,7 @@
       projects.forEach((p, i) => {
         const slot = document.createElement('div');
         slot.className = 'slot video-slot';
+        slot.dataset.index = i;
 
         const box = document.createElement('div');
         box.className = 'video-box';
@@ -362,21 +297,13 @@
         box.appendChild(video);
         slot.appendChild(box);
 
-        slot.dataset.index = i;
+        // Click any wheel image to enter its detail page.
+        slot.addEventListener('click', () => {
+          window.location.href = p.page;
+        });
+
         wheel.appendChild(slot);
         slotElements.push(slot);
-
-        if (p.name === 'Pro Club') {
-          slot.addEventListener('click', () => {
-            window.location.href = 'pro-club.html';
-          });
-          heroBox.addEventListener('click', () => {
-            window.location.href = 'pro-club.html';
-          });
-          contextBox.addEventListener('click', () => {
-            window.location.href = 'pro-club.html';
-          });
-        }
       });
       positionSlots();
       updateActive();
@@ -404,11 +331,10 @@
 
     function updateInfo() {
       const p = projects[activeIndex];
-      const heroBox = document.getElementById('heroBox');
       heroBox.classList.toggle('vitus-hero', p.name === 'Vitus');
       heroContent.innerHTML = '';
       if (/\.(mov|mp4|webm)$/i.test(p.hero)) {
-        heroContent.innerHTML = `\n          \u003cvideo src="${p.hero}" autoplay muted playsinline loop style="height:100%;width:auto;object-fit:contain;border-radius:4px;" /\u003e\n        `;
+        heroContent.innerHTML = `\n          <video src="${p.hero}" autoplay muted playsinline loop style="height:100%;width:auto;object-fit:contain;border-radius:4px;" />\n        `;
       } else if (/\.(jpe?g|png|gif|webp)$/i.test(p.hero)) {
         heroContent.innerHTML = `<img src="${p.hero}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;" />`;
       } else {
@@ -439,21 +365,19 @@
       }
     }, { passive: false });
 
-    window.addEventListener('click', (e) => {
-      console.log('CLICK', e.target, e.target.closest ? e.target.closest('.slot') : null);
-    });
-
-    function makeCenterInfoClickableForProClub() {
+    // Clicking the center hero/context panels enters the active project's detail page.
+    function makeCenterInfoClickable() {
       document.querySelectorAll('.info-box.clickable').forEach(box => {
         box.addEventListener('click', () => {
           const p = projects[activeIndex];
-          if (p && p.name === 'Pro Club') {
-            window.location.href = box.dataset.proClubTarget;
+          if (p && p.page) {
+            window.location.href = p.page;
           }
         });
       });
     }
 
+    makeCenterInfoClickable();
     renderSlots();
   </script>
 </body>
